@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daddy Ankuash | Cyber Academy</title>
+
+<style>
+:root {
+ --bg:#080d18;
+ --panel:#101a2c;
+ --panel2:#15243a;
+ --cyan:#00e5ff;
+ --blue:#087cff;
+ --text:#eaf3ff;
+ --muted:#9aabc2;
+ --border:#243b55;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+button,input{font:inherit}
+a{color:inherit;text-decoration:none}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+ width:255px;background:#0b1322;
+ border-right:1px solid var(--border);
+ position:fixed;inset:0 auto 0 0;
+ padding:22px 14px;overflow-y:auto;
+ z-index:20;
+}
+.brand{
+ padding:8px 10px 24px;
+ border-bottom:1px solid var(--border);
+ margin-bottom:18px;
+}
+.brand strong{font-size:20px;color:var(--cyan)}
+.brand small{display:block;color:var(--muted);margin-top:6px}
+.menu-title{
+ color:#647d99;font-size:10px;
+ letter-spacing:2px;padding:15px 12px 8px;
+}
+.nav{
+ display:flex;align-items:center;gap:12px;
+ padding:11px 13px;border-radius:7px;
+ color:#a9bad0;font-size:13px;
+ margin-bottom:4px;cursor:pointer;
+ transition:.2s;
+}
+.nav:hover,.nav.active{
+ background:#12314a;color:var(--cyan);
+}
+.nav span{width:20px;text-align:center}
+.main{margin-left:255px;width:calc(100% - 255px)}
+.topbar{
+ height:65px;background:#0b1322;
+ border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 30px;position:sticky;top:0;z-index:10;
+}
+.topbar input{
+ background:var(--panel);border:1px solid var(--border);
+ color:white;padding:10px 14px;border-radius:7px;
+ width:min(350px,50%);
+ outline:none;
+}
+.profile{font-size:12px;color:var(--cyan)}
+.content{padding:35px;max-width:1250px;margin:auto}
+.page{display:none;animation:appear .3s}
+.page.active{display:block}
+@keyframes appear{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.hero{
+ min-height:300px;padding:50px;
+ border:1px solid #15516a;border-radius:14px;
+ background:radial-gradient(circle at 80% 20%,#10436a,#101a2c 50%,#080d18);
+ display:flex;flex-direction:column;justify-content:center;
+}
+.tag{color:var(--cyan);font-size:11px;letter-spacing:3px}
+.hero h1{font-size:clamp(30px,5vw,54px);margin:17px 0}
+.hero p{color:var(--muted);max-width:650px;line-height:1.8}
+.btn{
+ display:inline-block;background:var(--cyan);
+ color:#06111d;padding:12px 19px;
+ border:0;border-radius:6px;font-weight:bold;
+ cursor:pointer;margin-top:20px;
+}
+.btn:hover{background:white}
+h2{font-size:27px;margin-bottom:12px}
+h3{color:var(--cyan);margin-bottom:10px}
+.subtitle{color:var(--muted);margin-bottom:25px;line-height:1.7}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:17px;margin:22px 0;
+}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:10px;padding:23px;
+}
+.card p{color:var(--muted);font-size:14px;line-height:1.8}
+.card .symbol{font-size:30px;margin-bottom:15px}
+.card button{margin-top:12px}
+.article{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:10px;padding:25px;margin:18px 0;
+}
+.article p,.article li{
+ color:#bac9dc;line-height:1.9;font-size:14px;
+}
+.article ul{padding-left:22px;margin-top:10px}
+.stat{
+ background:#10253b;border:1px solid #174867;
+ border-radius:10px;padding:20px;text-align:center;
+}
+.stat strong{display:block;color:var(--cyan);font-size:28px}
+.stat span{font-size:12px;color:var(--muted)}
+.label{color:var(--cyan);font-size:11px;letter-spacing:2px}
+footer{
+ border-top:1px solid var(--border);
+ padding:25px;color:var(--muted);
+ text-align:center;font-size:12px;margin-top:40px;
+}
+.menu-toggle{display:none;background:none;color:white;border:0;font-size:23px}
+.quiz-option{
+ display:block;width:100%;text-align:left;
+ padding:14px;background:var(--panel2);
+ color:white;border:1px solid var(--border);
+ border-radius:7px;margin:9px 0;cursor:pointer;
+}
+.quiz-option:hover{border-color:var(--cyan)}
+#quiz-result{margin-top:15px;color:var(--cyan)}
+.search-result{
+ display:none;background:var(--panel);
+ padding:15px;border:1px solid var(--border);
+ border-radius:8px;position:absolute;right:30px;top:58px;
+ width:min(350px,80vw);z-index:30;
+}
+.search-result button{
+ display:block;width:100%;padding:10px;
+ color:white;background:none;border:0;text-align:left;cursor:pointer;
+}
+.search-result button:hover{color:var(--cyan)}
+@media(max-width:800px){
+ .sidebar{transform:translateX(-100%);transition:.3s}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0;width:100%}
+ .menu-toggle{display:block}
+ .topbar{padding:0 15px}
+ .content{padding:20px 14px}
+ .hero{padding:30px 22px}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<!-- MENU LATERAL -->
+<aside class="sidebar" id="sidebar">
+ <div class="brand">
+  <strong>◈ CYBER ACADEMY</strong>
+  <small>Centro de aprendizaje digital</small>
+ </div>
+
+ <div class="menu-title">MENÚ PRINCIPAL</div>
+ <div class="nav active" data-page="home"><span>⌂</span> Inicio</div>
+ <div class="nav" data-page="about"><span>◈</span> Fundamentos</div>
+ <div class="nav" data-page="threats"><span>⚠</span> Amenazas digitales</div>
+ <div class="nav" data-page="networks"><span>◎</span> Redes informáticas</div>
+ <div class="nav" data-page="ethical"><span>⌘</span> Hacking ético</div>
+
+ <div class="menu-title">TECNOLOGÍA</div>
+ <div class="nav" data-page="crypto"><span>🔐</span> Criptografía</div>
+ <div class="nav" data-page="systems"><span>▣</span> Sistemas operativos</div>
+ <div class="nav" data-page="tools"><span>⚙</span> Herramientas</div>
+ <div class="nav" data-page="ai"><span>✧</span> Inteligencia artificial</div>
+
+ <div class="menu-title">APRENDIZAJE</div>
+ <div class="nav" data-page="security"><span>🛡</span> Protección digital</div>
+ <div class="nav" data-page="lab"><span>⌨</span> Laboratorio</div>
+ <div class="nav" data-page="glossary"><span>▤</span> Glosario</div>
+ <div class="nav" data-page="creator"><span>👤</span> Sobre el creador</div>
+</aside>
+
+<!-- CONTENIDO PRINCIPAL -->
+<main class="main">
+ <header class="topbar">
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  <input id="search" placeholder="Buscar en la academia...">
+  <div class="profile">● DADDY ANKUASH</div>
+  <div class="search-result" id="searchResult"></div>
+ </header>
+
+ <div class="content">
+
+ <!-- INICIO -->
+ <section class="page active" id="home">
+  <div class="hero">
+   <div class="tag">BIENVENIDO AL MUNDO DIGITAL</div>
+   <h1>CYBER SECURITY<br>ACADEMY</h1>
+   <p>
+    Aprende sobre ciberseguridad, redes, sistemas informáticos,
+    hacking ético y tecnologías del futuro.
+    El conocimiento es tu mejor herramienta de protección.
+   </p>
+   <button class="btn" onclick="go('about')">COMENZAR APRENDIZAJE →</button>
+  </div>
+
+  <h2 style="margin-top:35px">Centro de conocimiento</h2>
+  <p class="subtitle">Explora las diferentes áreas de la seguridad informática.</p>
+
+  <div class="grid">
+   <div class="stat"><strong>12</strong><span>SECCIONES</span></div>
+   <div class="stat"><strong>24/7</strong><span>APRENDIZAJE</span></div>
+   <div class="stat"><strong>100%</strong><span>EDUCATIVO</span></div>
+  </div>
+
+  <div class="grid">
+   <div class="card"><div class="symbol">🛡️</div><h3>Seguridad digital</h3><p>Conoce cómo proteger dispositivos y datos personales.</p><button class="btn" onclick="go('security')">Explorar</button></div>
+   <div class="card"><div class="symbol">🌐</div><h3>Redes</h3><p>Aprende cómo se comunican los dispositivos.</p><button class="btn" onclick="go('networks')">Explorar</button></div>
+   <div class="card"><div class="symbol">⌨️</div><h3>Hacking ético</h3><p>Descubre la seguridad informática con autorización.</p><button class="btn" onclick="go('ethical')">Explorar</button></div>
+   <div class="card"><div class="symbol">🤖</div><h3>Inteligencia artificial</h3><p>Descubre cómo la IA ayuda a detectar amenazas.</p><button class="btn" onclick="go('ai')">Explorar</button></div>
+  </div>
+ </section>
+
+ <!-- FUNDAMENTOS -->
+ <section class="page" id="about">
+  <div class="label">01 / CONOCIMIENTOS</div>
+  <h2>Fundamentos de ciberseguridad</h2>
+  <p class="subtitle">Comprende los principios esenciales que permiten proteger la información.</p>
+
+  <div class="article">
+   <h3>¿Qué es la ciberseguridad?</h3>
+   <p>Es el conjunto de prácticas, tecnologías y conocimientos utilizados para proteger computadoras, redes, aplicaciones y datos frente a amenazas digitales.</p>
+  </div>
+  <div class="grid">
+   <div class="card"><h3>Confidencialidad</h3><p>La información solamente debe ser accesible para personas autorizadas.</p></div>
+   <div class="card"><h3>Integridad</h3><p>Los datos deben mantenerse correctos y no ser modificados sin autorización.</p></div>
+   <div class="card"><h3>Disponibilidad</h3><p>Los sistemas y la información deben estar disponibles cuando se necesitan.</p></div>
+  </div>
+  <div class="article">
+   <h3>¿Por qué es importante?</h3>
+   <p>Porque utilizamos internet para estudiar, comunicarnos, trabajar, comprar y almacenar información. La seguridad digital ayuda a evitar fraudes, pérdidas de datos y accesos no autorizados.</p>
+  </div>
+ </section>
+
+ <!-- AMENAZAS -->
+ <section class="page" id="threats">
+  <div class="label">02 / RIESGOS DIGITALES</div>
+  <h2>Amenazas informáticas</h2>
+  <p class="subtitle">Identifica los riesgos más comunes de internet.</p>
+  <div class="grid">
+   <div class="card"><div class="symbol">🦠</div><h3>Malware</h3><p>Software malicioso que puede afectar un dispositivo o comprometer sus datos.</p></div>
+   <div class="card"><div class="symbol">🎣</div><h3>Phishing</h3><p>Engaños mediante mensajes o páginas falsas para obtener información confidencial.</p></div>
+   <div class="card"><div class="symbol">🔒</div><h3>Ransomware</h3><p>Malware que cifra archivos y exige un pago para intentar recuperarlos.</p></div>
+   <div class="card"><div class="symbol">👤</div><h3>Suplantación</h3><p>Uso de una identidad ajena para engañar o cometer fraudes.</p></div>
+   <div class="card"><div class="symbol">🕵️</div><h3>Spyware</h3><p>Programa que recopila información de un dispositivo sin conocimiento del usuario.</p></div>
+   <div class="card"><div class="symbol">🌐</div><h3>Ingeniería social</h3><p>Manipulación de personas para conseguir información o acceso no autorizado.</p></div>
+  </div>
+  <div class="article"><h3>¿Cómo reconocer una amenaza?</h3><p>Presta atención a mensajes urgentes, remitentes desconocidos, enlaces extraños, archivos inesperados y solicitudes de contraseñas.</p></div>
+ </section>
+
+ <!-- REDES -->
+ <section class="page" id="networks">
+  <div class="label">03 / CONECTIVIDAD</div>
+  <h2>Redes informáticas</h2>
+  <p class="subtitle">Aprende cómo los dispositivos intercambian información.</p>
+  <div class="article">
+   <h3>¿Qué es una red?</h3>
+   <p>Es un conjunto de dispositivos conectados que pueden compartir información, recursos y servicios.</p>
+  </div>
+  <div class="grid">
+   <div class="card"><h3>LAN</h3><p>Red de área local. Se utiliza en hogares, oficinas y escuelas.</p></div>
+   <div class="card"><h3>WAN</h3><p>Red de área amplia que conecta redes a grandes distancias.</p></div>
+   <div class="card"><h3>WLAN</h3><p>Red local inalámbrica que utiliza tecnologías como Wi-Fi.</p></div>
+  </div>
+  <div class="article">
+   <h3>Conceptos importantes</h3>
+   <ul>
+    <li>IP: dirección que identifica un dispositivo en una red.</li>
+    <li>DNS: sistema que relaciona nombres de dominio con direcciones IP.</li>
+    <li>Router: dispositivo que dirige el tráfico entre redes.</li>
+    <li>Firewall: sistema que controla el tráfico de red según reglas.</li>
+    <li>HTTPS: protocolo que protege la comunicación web mediante cifrado.</li>
+   </ul>
+  </div>
+ </section>
+
+ <!-- HACKING ETICO -->
+ <section class="page" id="ethical">
+  <div class="label">04 / SEGURIDAD AUTORIZADA</div>
+  <h2>Hacking ético</h2>
+  <p class="subtitle">La seguridad también consiste en aprender a encontrar y corregir vulnerabilidades de manera responsable.</p>
+  <div class="article">
+   <h3>¿Qué es el hacking ético?</h3>
+   <p>Es la evaluación de sistemas informáticos con autorización de sus propietarios para descubrir debilidades y recomendar soluciones.</p>
+  </div>
+  <div class="grid">
+   <div class="card"><h3>Reconocimiento</h3><p>Conocer el alcance y los sistemas que se pueden evaluar con permiso.</p></div>
+   <div class="card"><h3>Evaluación</h3><p>Identificar posibles debilidades dentro del alcance autorizado.</p></div>
+   <div class="card"><h3>Informe</h3><p>Documentar los hallazgos y proponer medidas de corrección.</p></div>
+  </div>
+  <div class="article">
+   <h3>Principios profesionales</h3>
+   <ul>
+    <li>Obtener autorización antes de realizar pruebas.</li>
+    <li>Respetar la privacidad y los datos.</li>
+    <li>No afectar servicios ni sistemas de terceros.</li>
+    <li>Informar responsablemente sobre los problemas encontrados.</li>
+   </ul>
+  </div>
+ </section>
+
+ <!-- CRIPTOGRAFIA -->
+ <section class="page" id="crypto">
+  <div class="label">05 / PROTECCIÓN DE DATOS</div>
+  <h2>Criptografía</h2>
+  <p class="subtitle">La ciencia de proteger información mediante técnicas matemáticas.</p>
+  <div class="grid">
+   <div class="card"><h3>Cifrado simétrico</h3><p>Utiliza una misma clave secreta para cifrar y descifrar información.</p></div>
+   <div class="card"><h3>Cifrado asimétrico</h3><p>Utiliza un par de claves relacionadas: una pública y otra privada.</p></div>
+   <div class="card"><h3>Hash</h3><p>Transforma datos en una representación de longitud determinada. Se utiliza, entre otras cosas, para verificar integridad.</p></div>
+  </div>
+  <div class="article">
+   <h3>¿Dónde se utiliza?</h3>
+   <p>En conexiones HTTPS, comunicaciones seguras, protección de contraseñas, firmas digitales y almacenamiento de información.</p>
+  </div>
+ </section>
+
+ <!-- SISTEMAS -->
+ <section class="page" id="systems">
+  <div class="label">06 / SISTEMAS</div>
+  <h2>Sistemas operativos</h2>
+  <p class="subtitle">Conoce los principales sistemas utilizados en informática.</p>
+  <div class="grid">
+   <div class="card"><h3>Windows</h3><p>Sistema operativo ampliamente utilizado en computadoras personales y entornos empresariales.</p></div>
+   <div class="card"><h3>Linux</h3><p>Familia de sistemas operativos de código abierto, muy utilizada en servidores y administración de sistemas.</p></div>
+   <div class="card"><h3>macOS</h3><p>Sistema operativo de las computadoras Mac.</p></div>
+   <div class="card"><h3>Android</h3><p>Sistema operativo utilizado en numerosos dispositivos móviles.</p></div>
+  </div>
+  <div class="article">
+   <h3>¿Por qué aprender Linux?</h3>
+   <p>Permite comprender el funcionamiento de los sistemas, administrar servidores, gestionar archivos y estudiar herramientas de seguridad informática.</p>
+  </div>
+ </section>
+
+ <!-- HERRAMIENTAS -->
+ <section class="page" id="tools">
+  <div class="label">07 / TECNOLOGÍA</div>
+  <h2>Herramientas de ciberseguridad</h2>
+  <p class="subtitle">Conoce algunas herramientas utilizadas en entornos profesionales y educativos autorizados.</p>
+  <div class="grid">
+   <div class="card"><h3>Wireshark</h3><p>Analiza el tráfico de red para comprender las comunicaciones y detectar anomalías.</p></div>
+   <div class="card"><h3>VirtualBox</h3><p>Permite crear máquinas virtuales para aprender y practicar en entornos aislados.</p></div>
+   <div class="card"><h3>Nmap</h3><p>Herramienta para descubrir dispositivos y servicios en redes propias o autorizadas.</p></div>
+   <div class="card"><h3>Visual Studio Code</h3><p>Editor de código para desarrollar programas y proyectos web.</p></div>
+   <div class="card"><h3>Linux</h3><p>Entorno útil para aprender administración de sistemas y seguridad.</p></div>
+   <div class="card"><h3>TryHackMe</h3><p>Plataforma educativa con laboratorios guiados de ciberseguridad.</p></div>
+  </div>
+ </section>
+
+ <!-- IA -->
+ <section class="page" id="ai">
+  <div class="label">08 / TECNOLOGÍA DEL FUTURO</div>
+  <h2>Inteligencia artificial y ciberseguridad</h2>
+  <p class="subtitle">La inteligencia artificial está transformando la forma de analizar y proteger los sistemas.</p>
+  <div class="grid">
+   <div class="card"><h3>Detección de anomalías</h3><p>Ayuda a identificar comportamientos diferentes a los habituales.</p></div>
+   <div class="card"><h3>Análisis de datos</h3><p>Permite examinar grandes cantidades de información para encontrar patrones.</p></div>
+   <div class="card"><h3>Automatización</h3><p>Ayuda a organizar alertas y tareas repetitivas de seguridad.</p></div>
+   <div class="card"><h3>Respuesta</h3><p>Puede apoyar a los equipos en la clasificación de incidentes.</p></div>
+  </div>
+  <div class="article">
+   <h3>El futuro profesional</h3>
+   <p>La combinación de programación, inteligencia artificial, redes y ciberseguridad ofrece oportunidades para desarrollar soluciones tecnológicas que ayuden a las personas.</p>
+  </div>
+ </section>
+
+ <!-- PROTECCION -->
+ <section class="page" id="security">
+  <div class="label">09 / SEGURIDAD PERSONAL</div>
+  <h2>Protección digital</h2>
+  <p class="subtitle">Hábitos que ayudan a mantener tus cuentas y dispositivos protegidos.</p>
+  <div class="article">
+   <h3>10 reglas fundamentales</h3>
+   <ul>
+    <li>Usa contraseñas largas y diferentes.</li>
+    <li>Activa la verificación en dos pasos.</li>
+    <li>No abras enlaces sospechosos.</li>
+    <li>Actualiza tus dispositivos.</li>
+    <li>Utiliza software de fuentes confiables.</li>
+    <li>Realiza copias de seguridad.</li>
+    <li>Evita compartir información privada.</li>
+    <li>Comprueba los sitios web antes de ingresar datos.</li>
+    <li>Bloquea tus dispositivos cuando no los utilices.</li>
+    <li>Aprende a reconocer fraudes digitales.</li>
+   </ul>
+  </div>
+ </section>
+
+ <!-- LABORATORIO -->
+ <section class="page" id="lab">
+  <div class="label">10 / PRÁCTICA EDUCATIVA</div>
+  <h2>Laboratorio de conocimientos</h2>
+  <p class="subtitle">Responde estas preguntas y comprueba lo que has aprendido.</p>
+  <div class="article">
+   <h3 id="question">Pregunta 1: ¿Qué significa HTTPS?</h3>
+   <div id="options"></div>
+   <p id="quiz-result"></p>
+   <button class="btn" onclick="nextQuestion()">SIGUIENTE PREGUNTA →</button>
+   <p id="progress" style="margin-top:15px;color:var(--muted)">Pregunta 1 de 5</p>
+  </div>
+ </section>
+
+ <!-- GLOSARIO -->
+ <section class="page" id="glossary">
+  <div class="label">11 / DICCIONARIO TECNOLÓGICO</div>
+  <h2>Glosario informático</h2>
+  <p class="subtitle">Conceptos esenciales para comprender la ciberseguridad.</p>
+  <div id="glossary-list"></div>
+ </section>
+
+ <!-- CREADOR -->
+ <section class="page" id="creator">
+  <div class="label">12 / INFORMACIÓN DEL PROYECTO</div>
+  <h2>Sobre el creador</h2>
+  <div class="hero">
+   <div class="tag">CREADOR DE ESTA PLATAFORMA</div>
+   <h1>DADDY ANKUASH</h1>
+   <p>
+    Apasionado por la tecnología, la programación,
+    la inteligencia artificial y la ciberseguridad.
+    Este proyecto tiene como propósito compartir conocimientos
+    y fomentar el aprendizaje responsable de la seguridad digital.
+   </p>
+  </div>
+  <div class="article">
+   <h3>Mi objetivo</h3>
+   <p>Aprender a crear tecnología, desarrollar aplicaciones y construir soluciones que ayuden a las personas.</p>
+  </div>
+  <div class="article">
+   <h3>Mi visión</h3>
+   <p>Convertirme en un profesional de ingeniería de software y contribuir al desarrollo de tecnologías innovadoras.</p>
+  </div>
+ </section>
+
+ <footer>
+  <strong style="color:var(--cyan)">DADDY ANKUASH | CYBER ACADEMY</strong>
+  <p>Proyecto educativo de tecnología y ciberseguridad.</p>
+  <p>© 2026 - Todos los derechos reservados.</p>
+ </footer>
+
+ </div>
+</main>
+</div>
+
+<script>
+// NAVEGACIÓN ENTRE PÁGINAS
+const navItems=document.querySelectorAll(".nav");
+const pages=document.querySelectorAll(".page");
+
+function go(id){
+ pages.forEach(p=>p.classList.remove("active"));
+ navItems.forEach(n=>n.classList.remove("active"));
+
+ const page=document.getElementById(id);
+ if(!page)return;
+
+ page.classList.add("active");
+ const nav=document.querySelector('.nav[data-page="'+id+'"]');
+ if(nav)nav.classList.add("active");
+
+ history.replaceState(null,"","#"+id);
+ document.getElementById("sidebar").classList.remove("open");
+ window.scrollTo(0,0);
+}
+
+navItems.forEach(item=>{
+ item.addEventListener("click",()=>go(item.dataset.page));
+});
+
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+
+const initialPage=location.hash.slice(1);
+if(initialPage && document.getElementById(initialPage)){
+ go(initialPage);
+}
+
+// BUSCADOR
+const searchData=[
+ ["Inicio","home"],["Fundamentos","about"],
+ ["Amenazas digitales","threats"],["Redes informáticas","networks"],
+ ["Hacking ético","ethical"],["Criptografía","crypto"],
+ ["Sistemas operativos","systems"],["Herramientas","tools"],
+ ["Inteligencia artificial","ai"],["Protección digital","security"],
+ ["Laboratorio","lab"],["Glosario","glossary"],
+ ["Sobre el creador","creator"]
+];
+
+const search=document.getElementById("search");
+const result=document.getElementById("searchResult");
+
+search.addEventListener("input",()=>{
+ const value=search.value.toLowerCase().trim();
+ result.innerHTML="";
+ if(!value){result.style.display="none";return;}
+
+ const matches=searchData.filter(x=>x[0].toLowerCase().includes(value));
+ matches.forEach(x=>{
+  const b=document.createElement("button");
+  b.textContent="→ "+x[0];
+  b.onclick=()=>{go(x[1]);search.value="";result.style.display="none";};
+  result.appendChild(b);
+ });
+ if(matches.length===0)result.textContent="No se encontraron secciones.";
+ result.style.display="block";
+});
+
+// CUESTIONARIO
+const questions=[
+ {
+  q:"¿Qué significa HTTPS?",
+  a:["Protocolo seguro de transferencia de hipertexto","Un antivirus","Un sistema operativo"],
+  correct:0,
+  explanation:"HTTPS protege la comunicación entre el navegador y el sitio web."
+ },
+ {
+  q:"¿Qué es el phishing?",
+  a:["Una red Wi-Fi","Un engaño para robar información","Un lenguaje de programación"],
+  correct:1,
+  explanation:"El phishing utiliza mensajes o páginas falsas para engañar a las personas."
+ },
+ {
+  q:"¿Para qué sirve un firewall?",
+  a:["Editar imágenes","Crear documentos","Controlar el tráfico de red"],
+  correct:2,
+  explanation:"Un firewall aplica reglas para controlar las conexiones de red."
+ },
+ {
+  q:"¿Qué es Linux?",
+  a:["Un sistema operativo","Una contraseña","Un navegador"],
+  correct:0,
+  explanation:"Linux es una familia de sistemas operativos de código abierto."
+ },
+ {
+  q:"¿Qué es el hacking ético?",
+  a:["Robar contraseñas","Evaluar sistemas con autorización","Entrar en cuentas ajenas"],
+  correct:1,
+  explanation:"El hacking ético requiere permiso y busca mejorar la seguridad."
+ }
+];
+
+let current=0;
+let answered=false;
+let score=0;
+
+function renderQuestion(){
+ const q=questions[current];
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("options").innerHTML="";
+ document.getElementById("quiz-result").textContent="";
+ document.getElementById("progress").textContent=
+ "Pregunta "+(current+1)+" de "+questions.length;
+
+ answered=false;
+
+ q.a.forEach((answer,index)=>{
+  const b=document.createElement("button");
+  b.className="quiz-option";
+  b.textContent=answer;
+  b.onclick=()=>checkAnswer(index);
+  document.getElementById("options").appendChild(b);
+ });
+}
+
+function checkAnswer(index){
+ if(answered)return;
+ answered=true;
+
+ const q=questions[current];
+ if(index===q.correct)score++;
+
+ document.querySelectorAll(".quiz-option").forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.correct)b.style.borderColor="#00e5ff";
+ });
+
+ document.getElementById("quiz-result").textContent=
+ (index===q.correct?"¡Correcto! ":"No es correcto. ")+q.explanation;
+}
+
+function nextQuestion(){
+ if(!answered){
+  document.getElementById("quiz-result").textContent=
+  "Primero selecciona una respuesta.";
+  return;
+ }
+ if(current<questions.length-1){
+  current++;
+  renderQuestion();
+ }else{
+  document.getElementById("question").textContent="¡Has terminado!";
+  document.getElementById("options").innerHTML="";
+  document.getElementById("quiz-result").textContent=
+  "Tu puntuación es "+score+" de "+questions.length+".";
+  document.getElementById("progress").textContent="Cuestionario completado.";
+  document.querySelector("#lab .btn").textContent="VOLVER A INTENTAR";
+  document.querySelector("#lab .btn").onclick=resetQuiz;
+ }
+}
+
+function resetQuiz(){
+ current=0;
+ score=0;
+ document.querySelector("#lab .btn").textContent="SIGUIENTE PREGUNTA →";
+ document.querySelector("#lab .btn").onclick=nextQuestion;
+ renderQuestion();
+}
+
+renderQuestion();
+
+// GLOSARIO
+const terms=[
+ ["Antivirus","Programa que detecta, bloquea y ayuda a eliminar software malicioso."],
+ ["Autenticación","Proceso para verificar la identidad de un usuario."],
+ ["Cifrado","Transformación de información para proteger su contenido."],
+ ["Contraseña","Secreto utilizado para acceder a una cuenta o sistema."],
+ ["DNS","Sistema que traduce nombres de dominio a direcciones IP."],
+ ["Firewall","Sistema que controla el tráfico de red mediante reglas."],
+ ["IP","Dirección utilizada para identificar un dispositivo en una red."],
+ ["Malware","Software diseñado para realizar acciones maliciosas."],
+ ["Phishing","Engaño digital que busca obtener información confidencial."],
+ ["VPN","Tecnología que crea una conexión protegida a través de una red."],
+ ["Vulnerabilidad","Debilidad que puede afectar la seguridad de un sistema."],
+ ["Hash","Resultado de aplicar una función matemática a determinados datos."]
+];
+
+const glossary=document.getElementById("glossary-list");
+terms.forEach(term=>{
+ const article=document.createElement("div");
+ article.className="article";
+ const title=document.createElement("h3");
+ title.textContent=term[0];
+ const desc=document.createElement("p");
+ desc.textContent=term[1];
+ article.append(title,desc);
+ glossary.appendChild(article);
+});
+</script>
+</body>
+</html>
