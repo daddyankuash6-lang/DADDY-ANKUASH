@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ciberDaddyankuash: aprende hacking ético, redes y ciberseguridad de forma segura.">
+<title>ciberDaddyankuash | Aprende y protege</title>
+<style>
+:root{--bg:#071014;--panel:#0c1a20;--panel2:#10242a;--green:#00e676;--cyan:#00d9d9;--text:#edf7f5;--muted:#a9bfbd;--line:#1d3a3e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#10352d 0,transparent 32%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:17px 5%;border-bottom:1px solid var(--line);background:#061014eF;position:sticky;top:0;z-index:5}
+.brand{font-size:1.35rem;font-weight:800;letter-spacing:.3px}.brand span{color:var(--green)}.brand b{color:var(--cyan)}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button,.btn{background:transparent;color:var(--text);border:1px solid var(--line);padding:10px 14px;border-radius:9px;cursor:pointer;font-weight:700}nav button:hover,nav button.active,.btn.primary{border-color:var(--green);background:#00e67618;color:var(--green)}
+main{max-width:1180px;margin:28px auto;padding:0 20px}.hero{display:grid;grid-template-columns:1.4fr .8fr;gap:24px;align-items:center;background:linear-gradient(115deg,#0d2428,#071216);border:1px solid var(--line);border-radius:20px;padding:36px;overflow:hidden}
+.eyebrow{color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.78rem}h1{font-size:clamp(2.2rem,5vw,4rem);margin:12px 0}h1 span{color:var(--green)}p{color:var(--muted);line-height:1.65}.hero p{max-width:600px;font-size:1.08rem}.hero-art{font-size:8rem;text-align:center;filter:drop-shadow(0 0 22px #00e67666)}
+.btn{display:inline-block;margin-top:12px;padding:12px 18px}.btn.primary{background:#00e676;color:#03110b}.section-head{display:flex;align-items:end;justify-content:space-between;margin:34px 0 15px}.section-head h2{margin:0;font-size:1.6rem}.muted{color:var(--muted);font-size:.9rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card,.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:22px}.card .symbol{font-size:2.5rem}.card h3{margin:10px 0}.card p{min-height:76px}.card button{margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.stat strong{display:block;color:var(--green);font-size:1.8rem;margin-top:5px}
+.view{display:none}.view.active{display:block}.lesson-list{display:grid;gap:12px}.lesson{display:flex;align-items:center;justify-content:space-between;gap:14px}.lesson h3{margin:0 0 5px}.lesson p{margin:0}.lesson button{white-space:nowrap}
+.content-box{max-width:850px}.content-box h2{color:var(--green)}.callout{border-left:3px solid var(--cyan);padding:12px 16px;background:#00d9d910;border-radius:5px;color:var(--muted);line-height:1.6}
+.quiz-option{display:block;width:100%;text-align:left;margin:9px 0;padding:13px;border:1px solid var(--line);border-radius:9px;background:#0b1b20;color:var(--text);cursor:pointer}.quiz-option:hover{border-color:var(--cyan)}.quiz-option.selected{border-color:var(--green);background:#00e67616}
+footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:var(--muted);margin-top:50px}small{color:var(--muted)}
+@media(max-width:800px){header{align-items:flex-start;gap:15px;flex-direction:column}.hero{grid-template-columns:1fr;padding:25px}.hero-art{font-size:5rem}.cards{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.lesson{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">⬡ ciber<span>Daddyankuash</span><b>.</b></div>
+  <nav aria-label="Navegación principal">
+    <button class="active" data-view="inicio">Inicio</button>
+    <button data-view="cursos">Cursos</button>
+    <button data-view="laboratorio">Laboratorio</button>
+    <button data-view="acerca">Acerca de</button>
+  </nav>
+</header>
+<main>
+<section id="inicio" class="view active">
+  <div class="hero">
+    <div><div class="eyebrow">Aprende · Practica · Protege</div><h1>Explora el mundo de la <span>ciberseguridad</span></h1>
+    <p>Aprende los fundamentos del hacking ético, las redes y la protección digital con lecciones sencillas y actividades seguras.</p>
+    <button class="btn primary" onclick="showView('cursos')">Comenzar aprendizaje →</button></div>
+    <div class="hero-art" aria-hidden="true">🛡️<br>🌐</div>
+  </div>
+  <div class="section-head"><h2>Áreas de aprendizaje</h2><span class="muted">Nivel inicial</span></div>
+  <div class="cards">
+    <article class="card"><div class="symbol">🕵️</div><h3>Hacking ético</h3><p>Conoce qué es una prueba autorizada, sus reglas y cómo reportar riesgos responsablemente.</p><button class="btn" onclick="openCourse('ethical')">Ver curso →</button></article>
+    <article class="card"><div class="symbol">🌐</div><h3>Redes de conectividad</h3><p>Aprende sobre direcciones IP, routers, DNS y cómo viaja la información.</p><button class="btn" onclick="openCourse('network')">Ver curso →</button></article>
+    <article class="card"><div class="symbol">🔐</div><h3>Ciberseguridad</h3><p>Descubre hábitos para proteger cuentas, dispositivos y datos personales.</p><button class="btn" onclick="openCourse('security')">Ver curso →</button></article>
+  </div>
+  <div class="stats">
+    <div class="panel stat"><small>Lecciones completadas</small><strong id="doneCount">0</strong></div>
+    <div class="panel stat"><small>Progreso</small><strong id="progress">0%</strong></div>
+    <div class="panel stat"><small>Tu nivel</small><strong>Principiante</strong></div>
+  </div>
+</section>
+
+<section id="cursos" class="view">
+  <div class="section-head"><h2>📚 Cursos</h2><span class="muted">Aprende a tu ritmo</span></div>
+  <div class="lesson-list" id="courseList"></div>
+</section>
+
+<section id="leccion" class="view">
+  <div class="content-box panel">
+    <button class="btn" onclick="showView('cursos')">← Volver a cursos</button>
+    <div id="lessonContent"></div>
+    <button class="btn primary" id="completeBtn" onclick="completeLesson()">Marcar como completada ✓</button>
+  </div>
+</section>
+
+<section id="laboratorio" class="view">
+  <div class="section-head"><h2>🧪 Laboratorio seguro</h2></div>
+  <div class="panel content-box">
+    <h3>Simulador: identifica una contraseña segura</h3>
+    <p>Lee los ejemplos ficticios y elige cuál sigue mejores prácticas. No escribas aquí ninguna contraseña real.</p>
+    <button class="quiz-option" onclick="answerLab(0)">12345678</button>
+    <button class="quiz-option" onclick="answerLab(1)">MiNombre2009</button>
+    <button class="quiz-option" onclick="answerLab(2)">Luna!Bosque7_Rio#29</button>
+    <p id="labFeedback" class="callout" aria-live="polite">Consejo: una contraseña larga, única y difícil de adivinar es mejor.</p>
+    <h3>Reto de redes</h3>
+    <p>¿Qué servicio traduce nombres de dominio (como ejemplo.com) a direcciones IP?</p>
+    <button class="quiz-option" onclick="dnsAnswer(false)">HTTP</button>
+    <button class="quiz-option" onclick="dnsAnswer(true)">DNS</button>
+    <button class="quiz-option" onclick="dnsAnswer(false)">Bluetooth</button>
+    <p id="dnsFeedback" class="callout" aria-live="polite">Selecciona una respuesta para comprobar lo aprendido.</p>
+  </div>
+</section>
+
+<section id="acerca" class="view">
+  <div class="panel content-box"><h2>Acerca de ciberDaddyankuash</h2>
+    <p>ciberDaddyankuash es un proyecto educativo para aprender fundamentos de tecnología, redes y seguridad digital.</p>
+    <div class="callout"><strong>Regla de oro:</strong> practica únicamente en tus propios dispositivos o en laboratorios donde tengas permiso explícito. Nunca intentes entrar en cuentas, redes o sistemas ajenos.</div>
+    <p>Versión 1.0 · Proyecto educativo</p>
+  </div>
+</section>
+</main>
+<footer>🛡️ ciberDaddyankuash · Aprende hoy, protege el mañana.</footer>
+<script>
+const lessons = [
+ {id:'ethical',course:'Hacking ético',icon:'🕵️',title:'¿Qué es el hacking ético?',body:'<h2>Hacking ético</h2><p>Es evaluar la seguridad de un sistema con autorización para encontrar debilidades y ayudar a corregirlas. La autorización y el alcance definido son indispensables.</p><h3>Principios fundamentales</h3><ul><li>Permiso explícito antes de realizar cualquier prueba.</li><li>Respetar la privacidad y los datos.</li><li>No causar daños ni interrumpir servicios.</li><li>Documentar y comunicar los hallazgos responsablemente.</li></ul><div class="callout">Ejemplo seguro: practicar conceptos en una máquina virtual propia o una plataforma educativa diseñada para ello.</div>'},
+ {id:'network',course:'Redes de conectividad',icon:'🌐',title:'IP, router y DNS',body:'<h2>Fundamentos de redes</h2><p>Una red conecta dispositivos para intercambiar información.</p><ul><li><b>Dirección IP:</b> identifica un dispositivo dentro de una red.</li><li><b>Router:</b> conecta redes y dirige el tráfico entre ellas.</li><li><b>DNS:</b> busca la dirección IP asociada a un nombre de dominio.</li><li><b>Protocolo:</b> conjunto de reglas para comunicarse.</li></ul><div class="callout">Analogía: la IP es como una dirección, el router como un repartidor y DNS como una agenda que encuentra la dirección a partir del nombre.</div>'},
+ {id:'security',course:'Ciberseguridad',icon:'🔐',title:'Protege tus cuentas',body:'<h2>Seguridad digital</h2><p>La ciberseguridad reúne prácticas para proteger dispositivos, redes y datos.</p><ul><li>Usa contraseñas largas y únicas.</li><li>Activa la autenticación en dos pasos.</li><li>Actualiza el sistema y las aplicaciones.</li><li>Desconfía de enlaces y archivos inesperados.</li><li>Haz copias de seguridad de tus archivos importantes.</li></ul><div class="callout">Nunca compartas códigos de verificación ni contraseñas. Un servicio legítimo no debería pedirte que reveles tu contraseña por mensaje.</div>'}
+];
+let currentLesson=null;
+let completed=JSON.parse(localStorage.getItem('ciberdaddyankuash_completed')||'[]');
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function renderCourses(){document.getElementById('courseList').innerHTML=lessons.map(l=>`<div class="panel lesson"><div><h3>${l.icon} ${l.title}</h3><p>${l.course} · ${completed.includes(l.id)?'Completada':'Pendiente'}</p></div><button class="btn" onclick="openCourse('${l.id}')">Abrir lección →</button></div>`).join('');}
+function openCourse(id){currentLesson=lessons.find(l=>l.id===id);document.getElementById('lessonContent').innerHTML=`<div class="eyebrow">${currentLesson.course}</div>${currentLesson.body}`;document.getElementById('completeBtn').textContent=completed.includes(id)?'Lección completada ✓':'Marcar como completada ✓';showView('leccion');}
+function completeLesson(){if(!completed.includes(currentLesson.id)){completed.push(currentLesson.id);localStorage.setItem('ciberdaddyankuash_completed',JSON.stringify(completed));}updateProgress();renderCourses();document.getElementById('completeBtn').textContent='Lección completada ✓';}
+function updateProgress(){document.getElementById('doneCount').textContent=completed.length;document.getElementById('progress').textContent=Math.round(completed.length/lessons.length*100)+'%';}
+function answerLab(n){document.getElementById('labFeedback').textContent=n===2?'¡Correcto! Es un ejemplo ficticio más largo y variado. En la vida real, usa una contraseña única que no compartas.':'No es la mejor opción. Busca una frase larga y única con variedad de caracteres. Recuerda: no reutilices contraseñas.';}
+function dnsAnswer(ok){document.getElementById('dnsFeedback').textContent=ok?'¡Correcto! DNS ayuda a encontrar la dirección IP de un dominio.':'Inténtalo otra vez. DNS relaciona nombres de dominio con direcciones IP.';}
+renderCourses();updateProgress();
+</script>
+</body></html>
